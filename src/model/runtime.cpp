@@ -516,6 +516,9 @@ void ModelRuntime::prefill(std::span<const int32_t> tokens, const PrefillHooks* 
         CUDA_CHECK(cudaStreamSynchronize(stream_));
         stage_slot_ = 0;
     }
+    if (vision != nullptr) {
+        rope_delta_ = vision->rope_delta;
+    }
     std::size_t done = 0;
     while (done < tokens.size()) {
         int32_t T =
@@ -530,9 +533,6 @@ void ModelRuntime::prefill(std::span<const int32_t> tokens, const PrefillHooks* 
         done += std::size_t(T);
     }
     if (!hooks) CUDA_CHECK(cudaStreamSynchronize(stream_));
-    if (vision != nullptr) {
-        rope_delta_ = vision->rope_delta;
-    }
 }
 
 void ModelRuntime::prefill_chunk(const int32_t* tokens, int32_t T, bool has_next, int32_t next,

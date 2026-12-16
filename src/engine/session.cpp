@@ -374,10 +374,11 @@ bool SessionStore::take_async(model::ModelRuntime& rt) {
         }
     }
     rt.snapshot_to_async(target->buffer->data(), async_ready_, async_done_);
-    target->position = position;
-    target->history  = rt.ngram_history();
-    target->last_use = ++clock_;
-    pending_async_   = true;
+    target->position   = position;
+    target->rope_delta = rt.rope_delta();
+    target->history    = rt.ngram_history();
+    target->last_use   = ++clock_;
+    pending_async_     = true;
     return true;
 }
 
@@ -420,16 +421,18 @@ bool SessionStore::take_staged_async(model::ModelRuntime& rt) {
         }
     }
     if (rt.snapshot_to_staged_async(target->buffer->data(), async_ready_, async_done_)) {
-        target->position = position;
-        target->history  = rt.ngram_history();
-        target->last_use = ++clock_;
-        pending_async_   = true;
+        target->position   = position;
+        target->rope_delta = rt.rope_delta();
+        target->history    = rt.ngram_history();
+        target->last_use   = ++clock_;
+        pending_async_     = true;
         return true;
     }
     rt.snapshot_to(target->buffer->data());
-    target->position = position;
-    target->history  = rt.ngram_history();
-    target->last_use = ++clock_;
+    target->position   = position;
+    target->rope_delta = rt.rope_delta();
+    target->history    = rt.ngram_history();
+    target->last_use   = ++clock_;
     return true;
 }
 

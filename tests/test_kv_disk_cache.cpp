@@ -155,7 +155,7 @@ int main() {
     const fs::path lru_dir = dir / "lru";
     fs::create_directories(lru_dir);
     {
-        // Each entry ~ 72 + 257*4 + 10000 = 11100 B; cap = 25000 B holds at most 2 entries.
+        // Each entry ~ 80 + 257*4 + 10000 = 11108 B; cap = 25000 B holds at most 2 entries.
         SessionStore lru(4);
         lru.enable_disk_cache(make_cfg(lru_dir, 25000));
         std::vector<std::uint8_t> pay(10000, 0x11u);
